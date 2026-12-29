@@ -144,9 +144,20 @@ func (r *Register) Normalise() {
 
 	kept := make([]Instrument, 0, len(r.Instruments))
 	seen := make(map[string]bool, len(r.Instruments))
+	today := Today()
 	for _, in := range r.Instruments {
 		in.canonicalise()
 		in.clamp()
+		// A verification is a past event. A last-verification date in the future
+		// — a slipped digit, or a hand-edited or replace-imported row that never
+		// went through the form's validation — would push the due date out by
+		// years and read as "in order". Blank it so the instrument reads "no due
+		// date, needs action" instead of a false green. Done here, not in clamp(),
+		// so the merge-import path still reports such a row as an explicit warning
+		// rather than silently blanking it.
+		if !in.LastVerifiedOn.Zero() && in.LastVerifiedOn.After(today) {
+			in.LastVerifiedOn = Date{}
+		}
 		if in.Type == "" {
 			continue
 		}

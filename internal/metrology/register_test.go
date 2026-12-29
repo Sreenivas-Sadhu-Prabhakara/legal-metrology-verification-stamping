@@ -186,6 +186,37 @@ func TestValidateRejectsBadDates(t *testing.T) {
 	}
 }
 
+// Honesty-risk 5: a future last-verification date must never read as "in order".
+// The form and merge-import paths refuse it (TestValidateRejectsBadDates), but a
+// replace-import or a hand-edited/restored data file reaches the register only
+// through Normalise. A future date there pushed the due date out by years and
+// read OK/green; Normalise must blank it so the instrument reads "no due date,
+// needs action" instead.
+func TestNormaliseBlanksFutureVerification(t *testing.T) {
+	r := New()
+	future := AddMonths(Today(), 12) // a year from now: clearly not a past event
+	r.Instruments = []Instrument{{ID: "inst-1", Client: "Zeta", Type: TypeWeight, LastVerifiedOn: future}}
+	r.Normalise()
+	if len(r.Instruments) != 1 {
+		t.Fatalf("instrument dropped by Normalise; want it kept with a blank date")
+	}
+	in := r.Instruments[0]
+	if !in.LastVerifiedOn.Zero() {
+		t.Fatalf("a future last-verification date (%s) survived Normalise", in.LastVerifiedOn)
+	}
+	if st := StatusOf(in.DueOn(), Today(), in.ReverifyNow, r.Tiers); st.Level != LevelNoDate {
+		t.Fatalf("future-dated instrument reads %s, want noDate (never a false OK)", st.Level)
+	}
+	// A genuinely past verification date must be left untouched.
+	past := AddMonths(Today(), -1)
+	r2 := New()
+	r2.Instruments = []Instrument{{ID: "inst-1", Client: "Zeta", Type: TypeWeight, LastVerifiedOn: past}}
+	r2.Normalise()
+	if r2.Instruments[0].LastVerifiedOn.Zero() {
+		t.Fatal("a past verification date must not be blanked")
+	}
+}
+
 // Honesty-risk 7: look-alike client spellings must fold into one customer, so
 // the per-client rollup never splits a client in two and reports "nothing" for
 // half their instruments.
