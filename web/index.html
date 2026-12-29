@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Legal Metrology Verification &amp; Stamping Tracker · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Verification &amp; Stamping Tracker <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Legal Metrology · India</p>
+    <h1>Verification &amp; stamping due-date tracker for weighing and measuring instruments</h1>
+    <p class="lede">A weighbridge or weighing-scale service firm looks after hundreds of client instruments, each of which must be reverified and stamped by Legal Metrology on its own cycle. Keep them all in one register, work the next due date out from the instrument type, and get a worklist of what is overdue, what is due soon and what cannot be judged — before a client trades on a lapsed stamp.</p>
+    <div class="who">
+      <span class="pill">Weighbridge and weighing-scale sales &amp; service firms</span>
+      <span class="pill reg">Legal Metrology Act 2009 · Rule 27(2) (2025 Seventh Amendment)</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="scopeline">
+    <div class="field">
+      <label for="client">Client <span class="hint">show the whole book, or one client</span></label>
+      <select id="client"></select>
+    </div>
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look ahead to a date</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="worklist" aria-pressed="true">Due now</button>
+    <button type="button" data-tab="clients" aria-pressed="false">Clients</button>
+    <button type="button" data-tab="instrument" aria-pressed="false">Add or edit an instrument</button>
+    <button type="button" data-tab="data" aria-pressed="false">Data &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── worklist ───────── -->
+  <section class="card panel" id="panel-worklist">
+    <h2>What is due for reverification?</h2>
+    <div id="verdict"></div>
+    <div class="counts" id="board-counts"></div>
+    <div class="btnrow">
+      <a class="btn ghost" id="export-link" href="api/register.csv" download="instrument-register.csv">Download the register</a>
+      <button class="btn ghost" type="button" id="worklist-print">Print this worklist</button>
+    </div>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown board" id="board-table">
+        <thead>
+          <tr>
+            <th>Status</th><th>Client</th><th>Instrument</th><th>Last verified</th>
+            <th>Due</th><th class="num">Days</th><th>Interval</th><th>Verified by</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="board-empty" hidden>Nothing on the register yet. Add an instrument under “Add or edit an instrument”.</p>
+    <p class="note">Red is overdue or awaiting reverification after a repair; amber is inside a reminder tier or has no due date recorded; green has time. An instrument is in order through the whole of its due date, so the due day itself shows nought days and is not yet overdue. A due date marked <em>interval not settled</em> rests on this tool's reading of the rule for an instrument the rule does not name — confirm it, or enter the date on the certificate.</p>
+  </section>
+
+  <!-- ───────── clients ───────── -->
+  <section class="card panel" id="panel-clients" hidden>
+    <h2>Per-client register</h2>
+    <p class="hint">Every client, with how many of their instruments are overdue, due soon, or missing a due date. Click a client to filter the worklist to them. Look-alike spellings of the same client are folded together and the extra spellings shown, so a typo never splits one customer into two.</p>
+    <div id="clients-body"></div>
+  </section>
+
+  <!-- ───────── add or edit an instrument ───────── -->
+  <section class="card panel" id="panel-instrument" hidden>
+    <h2>Add or edit an instrument</h2>
+    <form id="instrument-form" autocomplete="off">
+      <input type="hidden" id="i-id">
+      <div class="row2">
+        <div class="field">
+          <label for="i-client">Client <span class="hint">the business the instrument belongs to</span></label>
+          <div class="inp"><input type="text" id="i-client" required placeholder="ABC Traders"></div>
+        </div>
+        <div class="field">
+          <label for="i-type">Instrument type</label>
+          <select id="i-type"></select>
+        </div>
+      </div>
+      <p class="note" id="type-note"></p>
+      <div class="row2">
+        <div class="field">
+          <label for="i-make">Make / model <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="i-make" placeholder="Avery 50T"></div>
+        </div>
+        <div class="field">
+          <label for="i-serial">Serial number <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="i-serial"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="i-cap-value">Capacity <span class="hint">as printed; use a dot for decimals</span></label>
+          <div class="cap-row">
+            <div class="inp"><input type="text" id="i-cap-value" placeholder="50000" inputmode="decimal"></div>
+            <select id="i-cap-unit"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="i-class">Accuracy class <span class="hint">optional, e.g. III</span></label>
+          <div class="inp"><input type="text" id="i-class" maxlength="12" placeholder="III"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="i-state">State jurisdiction <span class="hint">the State Legal Metrology department</span></label>
+          <div class="inp"><input type="text" id="i-state" placeholder="Karnataka"></div>
+        </div>
+        <div class="field">
+          <label for="i-location">Where it is installed <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="i-location" placeholder="Yard gate 2"></div>
+        </div>
+      </div>
+
+      <h3 class="sub">The last verification</h3>
+      <div class="row2">
+        <div class="field">
+          <label for="i-lastverified">Last verified / stamped on</label>
+          <div class="inp"><input type="date" id="i-lastverified"></div>
+        </div>
+        <div class="field">
+          <label for="i-cert">Certificate / stamp number <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="i-cert"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="i-verifier">Verified by</label>
+          <select id="i-verifier"></select>
+        </div>
+        <div class="field">
+          <label for="i-verifiername">Officer or test-centre name <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="i-verifiername"></div>
+        </div>
+      </div>
+
+      <h3 class="sub">The next due date</h3>
+      <p class="hint">Leave the interval at 0 to use the default for the instrument type, or set your own. Then work the due date out — or, better, enter the next-verification date printed on the certificate, which always wins and clears any “not settled” mark.</p>
+      <div class="row2">
+        <div class="field">
+          <label for="i-interval">Interval, in months <span class="hint">0 = use the type default</span></label>
+          <div class="inp has-suf"><input type="number" id="i-interval" min="0" max="120" step="1" value="0"><span class="suf">months</span></div>
+        </div>
+        <div class="field">
+          <label for="i-due">Due date on the certificate <span class="hint">wins over the worked-out date</span></label>
+          <div class="inp"><input type="date" id="i-due"></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="i-suggest">Work the due date out</button>
+      </div>
+      <p class="note" id="suggest-note"></p>
+
+      <h3 class="sub">After a repair or a move</h3>
+      <div class="toggles">
+        <label for="i-reverify"><input type="checkbox" id="i-reverify"> It was repaired or reinstalled and must be reverified now</label>
+      </div>
+      <div class="field">
+        <label for="i-reverifyreason">What happened <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="i-reverifyreason" placeholder="load cell replaced"></div>
+      </div>
+
+      <div class="field">
+        <label for="i-docref">Where the certificate is kept <span class="hint">a path or a note on your own machine; nothing is uploaded</span></label>
+        <div class="inp"><input type="text" id="i-docref" placeholder="certs/2026/WB-7.pdf"></div>
+      </div>
+      <div class="field">
+        <label for="i-notes">Notes <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="i-notes"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save this instrument</button>
+        <button class="btn ghost" type="reset">Clear the form</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── data and settings ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Data and settings</h2>
+
+    <h3 class="sub">Your firm</h3>
+    <div class="row2">
+      <div class="field">
+        <label for="b-name">Firm name</label>
+        <div class="inp"><input type="text" id="b-name"></div>
+      </div>
+      <div class="field">
+        <label for="b-state">Main state</label>
+        <div class="inp"><input type="text" id="b-state" placeholder="Karnataka"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Escalating reminders</h3>
+    <p class="hint">Days before the due date. The defaults are 90, 30 and 7: far enough out to book an officer's or test centre's visit, the last comfortable moment, and an emergency. They are this tool's own convention, not a requirement of any authority. Set your own.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="t-notice">First reminder</label>
+        <div class="inp has-suf"><input type="number" id="t-notice" min="0" max="3650" step="1"><span class="suf">days</span></div>
+      </div>
+      <div class="field">
+        <label for="t-warn">Second reminder</label>
+        <div class="inp has-suf"><input type="number" id="t-warn" min="0" max="3650" step="1"><span class="suf">days</span></div>
+      </div>
+      <div class="field">
+        <label for="t-urgent">Final reminder</label>
+        <div class="inp has-suf"><input type="number" id="t-urgent" min="0" max="3650" step="1"><span class="suf">days</span></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="settings-save">Save these settings</button>
+      <button class="btn ghost" type="button" id="settings-reset">Back to the defaults</button>
+    </div>
+
+    <h3 class="sub">Reverification intervals this tool starts from</h3>
+    <p class="hint">Each instrument uses the default for its type unless you set your own interval or enter the date on its certificate. The intervals marked <em>this tool's reading — confirm</em> are for instruments the amended rule does not name; this tool reads them under the residual 12-month clause, which is not settled. Confirm them with your State Legal Metrology office.</p>
+    <div class="intervalswrap" tabindex="0">
+      <table class="breakdown intervals" id="intervals-table">
+        <thead><tr><th>Instrument type</th><th class="num">Months</th><th>Basis</th><th>Source</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Export and import</h3>
+    <p class="hint">One CSV holds the whole register. Open it in any spreadsheet and bring it back when you are done. The due date and status columns are worked out on export and ignored on import.</p>
+    <div class="btnrow">
+      <a class="btn ghost" id="export-link-2" href="api/register.csv" download="instrument-register.csv">Download the register</a>
+    </div>
+    <div class="field">
+      <label for="import-file">Import a CSV</label>
+      <input type="file" id="import-file" accept=".csv,text/csv">
+    </div>
+    <div class="field">
+      <label for="import-mode">How to import</label>
+      <select id="import-mode">
+        <option value="merge">Merge into what is already here</option>
+        <option value="replace">Replace every instrument</option>
+      </select>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="import-run">Import</button>
+    </div>
+    <div id="import-report"></div>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">Everything is in one JSON file. Back it up by copying that file. No certificate is ever uploaded or stored — each instrument holds a reference to where you keep the paper, and this tool never reads it. The file names a firm's clients and instrument serials; it is readable by its owner and nobody else.</p>
+    <pre tabindex="0" id="data-file-full"></pre>
+
+    <h3 class="sub">Official portals</h3>
+    <p class="hint">This tool has no connection to any government system and never contacts one. Plain text, to copy into your own browser when you need it.</p>
+    <pre tabindex="0">Department of Consumer Affairs, Legal Metrology   https://consumeraffairs.nic.in
+Your State Legal Metrology department is where the dates on this board
+actually come from. Nothing typed here is checked against any of them.</pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your register stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

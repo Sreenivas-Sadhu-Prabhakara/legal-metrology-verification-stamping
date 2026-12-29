@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Legal Metrology Verification &amp; Stamping Tracker · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for weighing-and-measuring service firms that tracks when each client instrument is due for Legal Metrology reverification and stamping, working the next due date out from the instrument type's interval under rule 27(2) as amended in 2025.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Verification &amp; Stamping Tracker <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Legal Metrology · India</p>
+    <h1>Verification &amp; stamping due-date tracker for weighing and measuring instruments</h1>
+    <p class="lede">Every weighing and measuring instrument used in trade must be reverified and stamped by Legal Metrology on its own periodic cycle. A service firm looking after hundreds of client instruments loses track of the dates, and a client ends up trading on an illegal, unstamped scale. This keeps the whole book in one register, works out when each instrument's next verification falls due, and shows a worklist of what is overdue, what is due soon, and what cannot be judged.</p>
+    <div class="who">
+      <span class="pill">Weighbridge and weighing-scale sales &amp; service firms</span>
+      <span class="pill reg">Legal Metrology Act 2009 · Rule 27(2)</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>You register each client instrument once — its type, make, serial, capacity and accuracy class, the client it belongs to and the state it is in — and record the date it was last verified and stamped, with the certificate number and who did it. The tool then does three things.</p>
+
+    <p><strong>It works out the next due date.</strong> From the instrument type it takes a reverification interval — 24, 60 or 12 months — and adds it to the last verification date. The date printed on the certificate always wins: enter it and it is used instead of the worked-out one.</p>
+
+    <p><strong>It ranks a worklist.</strong> Every instrument, worst first: overdue, then due inside a reminder tier, then those with no due date recorded, then those in order. Three reminder tiers (90, 30 and 7 days before the due date by default) escalate as the date approaches. An instrument is in order through the whole of its due date, so the due day itself reads nought days left and is not yet overdue; the day after, it is.</p>
+
+    <p><strong>It keeps a per-client register.</strong> Each client rolls up to a count of what is overdue, due soon or undated, and the worklist filters to one client for the call you are about to make. Look-alike spellings of a client's name are folded together, so “ABC Traders” and “abc traders” are one customer and never two.</p>
+
+    <h2>Who it's for</h2>
+    <p>Firms that sell, install and service weighbridges and weighing scales and manage the Legal Metrology verification of their clients' instruments — the operators without a compliance desk, where the person who books the officer's visit is also the person on the yard.</p>
+
+    <h2>The rule it implements</h2>
+    <p>Verification and stamping are required under the <strong>Legal Metrology Act 2009</strong>, and the periods are set by <strong>rule 27(2) of the Legal Metrology (General) Rules 2011</strong>. That rule was amended by the <strong>Seventh Amendment, G.S.R. 905(E) dated 18 December 2025</strong>, which sets the reverification periods this tool starts from:</p>
+    <ul>
+      <li><strong>Every 24 months</strong> — weights, capacity measures, length measures, tapes, beam scales, counter machines, and (newly added by the Seventh Amendment) petrol and diesel dispensers.</li>
+      <li><strong>Every 60 months</strong> — storage tanks.</li>
+      <li><strong>Every 12 months</strong> — every other weight or measure, including tank lorries, under the residual clause.</li>
+    </ul>
+    <p>An instrument must also be reverified <strong>after repair or reinstallation</strong>, whatever its interval. The tool carries a switch for that: it forces the instrument to read due at once until a fresh verification is recorded.</p>
+    <p>Since the <strong>Government Approved Test Centre</strong> amendments, verification may be carried out by a State Legal Metrology officer or by an approved test centre for the instruments in its schedule, so the register records which.</p>
+
+    <h2>Where this tool is not sure, and says so</h2>
+    <p>The amended rule names the 24-month and 60-month instruments. It does <strong>not</strong> name the two instruments a weighing-scale firm handles most — the <strong>electronic weighing scale</strong> and the <strong>weighbridge</strong>. This tool reads them under the residual 12-month clause, but that is a reading, not settled law. So a due date worked out for either is stamped <em>interval not settled</em> on the board and in the worklist — never shown as a figure the rule fixes. The flag is cleared the moment you confirm the interval or, better, enter the next-verification date printed on the certificate.</p>
+    <p>This is the one thing the tool is careful never to get falsely confident about: an authoritative-looking wrong due date on a weighbridge is worse than one the operator is told to confirm.</p>
+
+    <h2>A worked example</h2>
+    <div class="note">
+      <p><strong>Made-up numbers, to show the shape — not real instruments.</strong></p>
+      <p>A firm records two instruments for a client. A <strong>set of standard weights</strong> was stamped on <strong>1 March 2026</strong>; weights are on the 24-month list, so the tool shows the next verification due <strong>1 March 2028</strong>, with the interval marked <em>set by the rule</em>. A <strong>weighbridge</strong> was stamped on <strong>15 January 2026</strong>; a weighbridge is not named in the rule, so the tool reads 12 months, shows the due date <strong>15 January 2027</strong>, and marks it <em>interval not settled — confirm</em>. When the firm later finds the certificate says the weighbridge is valid to 31 January 2027, they type that in; it replaces the worked-out date and the flag clears.</p>
+    </div>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0"># build it once, then run the binary anywhere
+go build -o legal-metrology-verification-stamping .
+./legal-metrology-verification-stamping
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./legal-metrology-verification-stamping -addr 127.0.0.1:8137 -data ~/instruments.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds your clients, their instruments, the dates and your settings. It is written with owner-only permissions and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. Back it up by copying that one file.</p>
+    <p><strong>No certificate is ever uploaded or stored.</strong> Each instrument holds a <em>reference</em> to where the paper is kept: a path or a sentence in your own words. The tool never reads it, copies it or sends it anywhere. There is no document vault here and there is not going to be one.</p>
+    <p>Nothing else leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no update check, no third-party script or font, and no connection to any government portal.</p>
+
+    <h2>Scope and accuracy — what it does NOT do</h2>
+    <div class="note">
+      <p>This is a planning and reminder aid. It is <strong>not</strong> a verification service, it does not carry out or certify verification, it files nothing, and it is connected to no government system. It does not make anyone compliant — only a Legal Metrology officer or an approved test centre can verify and stamp an instrument.</p>
+      <p>It knows only what you typed in: an instrument you did not add cannot appear, and a date typed wrongly stays wrong. It does <strong>not</strong> compute the standard test weights needed to verify a weighbridge, it carries <strong>no penalty or fee figures</strong>, and it does not decide which category or class an instrument belongs to.</p>
+      <p>Every interval is a starting point you can change, pointed at the rule it comes from, and the arithmetic follows your figure once you have set one. Confirm every period and date with your State Legal Metrology department before you act on anything here.</p>
+    </div>
+
+    <details class="assumptions">
+      <summary>Every interval, its basis and its source</summary>
+      <p><strong>24 months — weights, capacity measures, length measures, tapes, beam scales, counter machines, petrol and diesel dispensers.</strong> Legal Metrology (General) Rules 2011, rule 27(2), as amended by G.S.R. 905(E) dated 18 December 2025 (Seventh Amendment). Dispensers were added to this list by that amendment; before it they were yearly. Source checked 22 December 2026: <code>ssrana.in/articles/verification-of-weights-measures-legal-metrology-act</code> and the gazette notification mirrored at <code>simpliance.in</code>.</p>
+      <p><strong>60 months — storage tanks.</strong> Same rule 27(2) as amended.</p>
+      <p><strong>12 months — every other weight or measure, including tank lorries.</strong> The residual clause of rule 27(2).</p>
+      <p><strong>12 months, not settled — weighbridges and electronic weighing scales.</strong> These are not named in the 24-month list, so this tool reads them under the residual clause. This is a reading, not a rule, and the tool marks it as such wherever it is used. Confirm with your State Legal Metrology office, or enter the date on the certificate.</p>
+      <p><strong>Reminder tiers — 90, 30 and 7 days.</strong> This tool's own convention, not a requirement of any authority. Set your own.</p>
+      <p><strong>Penalties are deliberately absent.</strong> The Jan Vishwas (Amendment of Provisions) Act 2026 changed the Legal Metrology Act's penalty regime from 1 May 2026, introducing an improvement-notice mechanism for many first offences, and penalties rise over time. Rather than print a figure that could be stale, this tool prints none and sticks to the dates.</p>
+    </details>
+
+    <p class="note">Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> — free, open-source tools for micro and small businesses. MIT licensed.</p>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

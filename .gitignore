@@ -1,0 +1,18 @@
+# the built binary
+/legal-metrology-verification-stamping
+/legal-metrology-verification-stamping.exe
+
+# the register — these are a firm's client instrument records, never commit them
+*-data.json
+*-data.json.tmp-*
+instrument-register.csv
+
+# work and build area
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
