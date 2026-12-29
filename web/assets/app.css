@@ -134,6 +134,24 @@ table.intervals { min-width: 560px; }
   .counts .c { flex-basis: calc(50% - 5px); }
   #data-file { display: none; }
   .brand .tag { display: none; }
+
+  /* Stack each table row into a labelled card instead of scrolling it sideways,
+     so no number is cut mid-digit and no action is off the right edge (brief
+     trap 19). The column heading rides beside each value via data-label. */
+  .tablewrap, .intervalswrap { overflow-x: visible; }
+  table.board, table.intervals { min-width: 0; display: block; }
+  table.board thead, table.intervals thead { display: none; }
+  table.board tbody, table.intervals tbody { display: block; }
+  table.board tr, table.intervals tr { display: block; border: 1px solid var(--line);
+    border-radius: var(--radius); background: var(--surface-2); padding: 10px 13px; margin: 0 0 10px; }
+  table.board tr.gone { border-left: 3px solid var(--bad); }
+  table.board td, table.intervals td { display: block; text-align: left; border: none; padding: 4px 0; max-width: none; }
+  table.board tr.gone td { background: none; }
+  table.board td[data-label]::before, table.intervals td[data-label]::before {
+    content: attr(data-label); display: block; font-size: .68rem; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--ink-3); margin-bottom: 1px; }
+  table.board td.num, table.intervals td.num { text-align: left; font-variant-numeric: tabular-nums; }
+  table.board td.acts { display: flex; gap: 8px; padding-top: 8px; }
 }
 
 @media print {

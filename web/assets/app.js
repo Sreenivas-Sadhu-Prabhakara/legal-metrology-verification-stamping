@@ -203,6 +203,11 @@
       acts.appendChild(remove);
       tr.appendChild(acts);
 
+      // Phone layout stacks each row and shows its column heading beside the
+      // value (brief trap 19); the actions cell is left unlabelled.
+      ["Status", "Client", "Instrument", "Last verified", "Due", "Days", "Interval", "Verified by"].forEach(function (lbl, i) {
+        if (tr.children[i]) tr.children[i].setAttribute("data-label", lbl);
+      });
       body.appendChild(tr);
     });
   }
@@ -388,6 +393,9 @@
       var src = el("td", "auth");
       src.appendChild(el("span", null, t.source || "—"));
       tr.appendChild(src);
+      ["Instrument type", "Months", "Basis", "Source"].forEach(function (lbl, i) {
+        if (tr.children[i]) tr.children[i].setAttribute("data-label", lbl);
+      });
       body.appendChild(tr);
     });
   }
