@@ -50,12 +50,20 @@
 .chip.green { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
 .chip.green::before { background: var(--ok); }
 
-/* interval-basis badge */
-.basis { display: inline-block; font-family: var(--mono); font-size: .68rem; padding: 2px 7px;
-  border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-3); }
-.basis.settled { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--line)); }
-.basis.unsettled { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
-.basis.owner { color: var(--tool-text); border-color: color-mix(in srgb, var(--tool) 35%, var(--line)); }
+/* interval-basis badge. The text stays high-contrast (var(--ink-2)/--ink in
+   both themes); the colour is carried by a dot and the border, which have no
+   contrast threshold, so the small badge passes AA where small coloured text
+   would not. */
+.basis { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono);
+  font-size: .68rem; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line-2);
+  background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.basis::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--ink-3); flex: none; }
+.basis.settled { border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.basis.settled::before { background: var(--ok); }
+.basis.unsettled { color: var(--ink); font-weight: 600; border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); }
+.basis.unsettled::before { background: var(--warn); }
+.basis.owner { border-color: color-mix(in srgb, var(--tool) 40%, var(--line)); }
+.basis.owner::before { background: var(--tool); }
 
 /* verdict */
 .verdict { border-radius: var(--radius); border: 1px solid var(--line); padding: 18px 20px; margin: 4px 0 16px; }
